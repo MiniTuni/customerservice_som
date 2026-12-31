@@ -1,0 +1,1 @@
+CREATE INDEX `ix_pmaster_code_upload` ON `product_master` (`product_code`,`upload_id`);

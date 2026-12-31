@@ -1,0 +1,1 @@
+ALTER TABLE `cancel_reason` ADD `kpi_service` text;

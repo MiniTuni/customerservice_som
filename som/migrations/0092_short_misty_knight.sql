@@ -1,0 +1,1 @@
+ALTER TABLE `gift_dms` ADD `so_don_goc` text;

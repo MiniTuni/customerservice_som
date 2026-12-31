@@ -1,0 +1,1 @@
+ALTER TABLE `mapped_results` ADD `dms_abb_name` text;

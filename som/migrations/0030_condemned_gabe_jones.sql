@@ -1,0 +1,1 @@
+CREATE INDEX `ix_gift_dms_order_date` ON `gift_dms` (`upload_id`,`ngay_dat_hang_iso`);

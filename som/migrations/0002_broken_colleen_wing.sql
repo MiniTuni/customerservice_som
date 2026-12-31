@@ -1,0 +1,1 @@
+ALTER TABLE `mapped_results` ADD `chain` text;

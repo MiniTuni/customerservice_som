@@ -1,0 +1,1 @@
+ALTER TABLE `portal_requests` ADD `region` text DEFAULT 'R1' NOT NULL;

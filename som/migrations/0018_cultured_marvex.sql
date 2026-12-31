@@ -1,0 +1,1 @@
+ALTER TABLE `gift_allocation` ADD `brand` text;

@@ -1,0 +1,3 @@
+requests>=2.31
+# Outlook COM (gửi thư từ Outlook đang đăng nhập). Chỉ Windows.
+pywin32>=306

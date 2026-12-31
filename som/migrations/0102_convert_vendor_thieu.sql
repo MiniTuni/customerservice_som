@@ -1,0 +1,1 @@
+ALTER TABLE `convert_jobs` ADD `vendor_thieu` integer;

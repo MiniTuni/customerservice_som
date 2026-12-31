@@ -1,0 +1,1 @@
+ALTER TABLE `convert_jobs` ADD `ship_to_confirmed_at` text;

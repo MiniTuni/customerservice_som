@@ -1,0 +1,1 @@
+ALTER TABLE `credit_uploads` ADD `detail_purged_at` text;

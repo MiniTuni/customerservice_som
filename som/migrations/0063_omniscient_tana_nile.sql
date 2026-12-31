@@ -1,0 +1,1 @@
+ALTER TABLE `store_master_internal` ADD `sub_channel` text;

@@ -1,0 +1,18 @@
+{
+  "alwaysUpdateLinks": true,
+  "newLinkFormat": "shortest",
+  "useMarkdownLinks": false,
+  "attachmentFolderPath": "som/docs/assets",
+  "showUnsupportedFiles": false,
+  "userIgnoreFilters": [
+    "node_modules/",
+    "convert/.venv/",
+    "convert/tessdata/",
+    "convert/PO_Sample/",
+    "tesseract-main/",
+    "dist/",
+    ".git/",
+    ".wrangler/",
+    ".vite/"
+  ]
+}

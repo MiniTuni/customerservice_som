@@ -1,0 +1,21 @@
+# Chuẩn hoá line endings: LF cho source (build của Cloudflare chạy trên Linux)
+* text=auto eol=lf
+
+# 🔴 NGOẠI LỆ BẮT BUỘC: file .bat/.cmd phải là CRLF.
+# `cmd.exe` đọc file .bat theo VỊ TRÍ BYTE. Với file chỉ có LF, nó vẫn chạy được script tuần tự
+# từng dòng (nên rất dễ tưởng là ổn), nhưng cắt SAI ở giữa dòng khi gặp khối nhiều dòng
+# `if (…)` / `for … do (…)` — comment `::` bị đem ra thực thi, `chcp 65001` vỡ thành `chcp 6` + `5001`.
+# Dòng `* eol=lf` ở trên vốn kéo luôn cả .bat xuống LF ⇒ clone mới là hỏng lại.
+#
+# 🆕 Triệu chứng thứ hai, đo được 02/08: file LF-only làm `cmd.exe` **không tìm thấy nhãn `goto`**
+# ⇒ thoát ngay với **mã lỗi 1 sau 0 giây**, người dùng chỉ thấy "Kết thúc với mã lỗi 1".
+#
+# ⚠️ Luật dưới đây chỉ áp lúc **checkout**. File do công cụ ghi THẲNG ra đĩa không đi qua git nên bản
+# đang chạy trên máy vẫn có thể là LF — đó là lỗ đã cắn thật. Bịt bằng `__tests__/batFilesCrlf.test.ts`
+# (đọc byte trên đĩa; đã thử phá: đổi về LF ⇒ test đỏ).
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Excel/Word là binary — không đụng vào
+*.xlsx binary
+*.docx binary

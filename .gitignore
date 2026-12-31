@@ -1,0 +1,31 @@
+# Luật chung cho toàn repo.
+
+# logs — kể cả file xoay vòng (`*.log.1`) và file báo "đã có bản đang chạy" (`*.log.dangchay`)
+# của máy gửi mail trên PC: cùng họ với `*.log` nhưng đuôi khác nên không lọt mẫu trên.
+npm-debug.log*
+*.log
+*.log.*
+
+# editor / OS
+.DS_Store
+.vscode/
+.idea/
+~$*.xlsx
+~$*.pptx
+
+# Obsidian (vault = cả repo): giữ app.json (cấu hình exclude dùng chung), bỏ file workspace/cache đổi liên tục
+.obsidian/workspace*.json
+.obsidian/cache
+.obsidian/graph.json
+.obsidian/*.json.bak
+
+# Worktree tạm của các phiên Claude Code
+.claude/worktrees/
+
+# Nội bộ
+CLAUDE.md
+som/docs/
+som/PROGRESS.md
+som/GUIDE.md
+som/.session/
+som/data/recap/

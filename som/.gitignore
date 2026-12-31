@@ -1,0 +1,83 @@
+# Luật riêng phần web (som/).
+
+# dependencies
+node_modules/
+
+# build output
+dist/
+build/
+
+# Cloudflare / Wrangler local state
+.wrangler/
+# Sinh từ wrangler.jsonc bằng `wrangler types` (chạy tự động ở postinstall của npm ci/install).
+# KHÔNG commit — nhưng THIẾU nó thì `npm run typecheck` đỏ (mất D1Database/R2Bucket/Fetcher).
+worker-configuration.d.ts
+
+# local secrets (KHÔNG commit) — TRỪ file mẫu .dev.vars.example (chỉ có tên biến, không có giá trị thật)
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+*.local
+
+# test / coverage
+coverage/
+
+# Bản xuất D1 prod làm đường lùi trước các thao tác xoá (≈100MB, chứa TOÀN BỘ dữ liệu thật:
+# đơn hàng, công nợ, người dùng). KHÔNG commit. Repo không có endpoint rollback nên vẫn phải giữ
+# file trên máy — xem docs/session-log.md các đợt prune.
+_backups/
+
+# ── Dữ liệu vận hành/mẫu: gom hết ở data/ (xem CLAUDE.md) ─────────────────────
+# Quy ước: data/ KHÔNG commit, TRỪ vài file Master là "nguồn sự thật" của test (liệt kê ở cuối khối).
+/tmp-exports/
+data/fixtures/
+
+# data vận hành Credit Limit (file AR hằng ngày, nạp qua UI — không commit)
+data/Credit Limit/
+
+# file Inventory hằng ngày (Inventory_L1_MT_NW_YYYYMMDD.xlsx, nạp qua trang /inventory) — không commit
+data/Inventory/
+
+# dữ liệu GIFT/CTKM: Allocation + DMS (đơn hàng/bán hàng thật) nạp qua UI — KHÔNG commit
+data/CTKM/
+# 🔴 File thả THẲNG vào data/ (không nằm trong thư mục con nào) — bịt lỗ hổng 29/07: quy ước ghi
+# "data/ KHÔNG commit" nhưng danh sách dưới chỉ liệt kê THƯ MỤC CON, nên `data/Template_Allocation (5).xlsx`
+# (phân bổ quà thật của 196 khách hàng) lọt vào `git add -A`. Muốn track file ở gốc data/ thì thêm ngoại lệ
+# tường minh bên dưới, giống Order_Detail.xlsx.
+/data/*.xlsx
+/data/*.xls
+/data/*.csv
+/data/*.pdf
+/data/*.zip
+
+# generated Excel export sample (sinh lại được)
+data/MasterData/Result.xlsx
+# file Master thử nghiệm cục bộ (vd Product_Promotion_Test.xlsx dùng xác minh %Discount)
+data/MasterData/*_Test.xlsx
+# file thử/đối chiếu cục bộ — KHÔNG commit
+data/MasterData/Fix_Mapping.xlsx
+data/MasterData/RawPO_mau.xlsx.xlsx
+data/MasterData/Validation_Sample.xlsx
+data/MasterData/Validation_Demo.xlsx
+# Tham chiếu ánh xạ 2 template AR Summary
+data/MasterData/Template_guideline_Credit limit.xlsx
+# file Forecast GỐC (nặng ~2MB, đổi hằng tháng) — chỉ commit bản slim (Forecast_slim.xlsx)
+data/MasterData/*Forecast by SKU*.xlsx
+
+# ⚠️ data/MasterData/Order_Detail.xlsx CỐ TÌNH được track: là ground truth của
+# src/engine/__tests__/pricePo.test.ts (cột Order Final / Price Final). Gỡ ra là test Price PO chết.
+
+# ── Tài liệu ──────────────────────────────────────────────────────────────────
+# mockup thiết kế (611KB, logo đã trích ra src/client/assets/logo.png)
+docs/mockups/
+*.dc.html
+docs/prd/PRD_CTKM.txt
+.qa/
+
+# ảnh kiểm giao diện
+.mobile-shots/
+# ảnh + số đo hàng thẻ
+.card-shots/
+
+# CSDL thử sinh ra khi chạy kịch bản kiểm (lỡ commit ở 891e412)
+t_*.sqlite

@@ -1,0 +1,1 @@
+CREATE INDEX `ix_po_raw_confirmed_order_date` ON `po_raw_confirmed` (`order_date_iso`);

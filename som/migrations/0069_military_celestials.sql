@@ -1,0 +1,1 @@
+ALTER TABLE `gift_uploads` ADD `r2_key` text;

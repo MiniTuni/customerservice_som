@@ -1,0 +1,1 @@
+ALTER TABLE `email_scan_requests` ADD `folder_keys` text;

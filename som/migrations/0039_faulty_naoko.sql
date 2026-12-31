@@ -1,0 +1,1 @@
+ALTER TABLE `gift_uploads` ADD `alloc_type` text DEFAULT 'base' NOT NULL;

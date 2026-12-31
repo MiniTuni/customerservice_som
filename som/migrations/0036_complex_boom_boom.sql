@@ -1,0 +1,1 @@
+ALTER TABLE `forecast_rows` ADD `adjustment_cases` real;

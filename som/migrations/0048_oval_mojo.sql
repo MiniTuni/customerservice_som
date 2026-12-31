@@ -1,0 +1,1 @@
+ALTER TABLE `convert_jobs` ADD `group_key` text;

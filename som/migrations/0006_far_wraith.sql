@@ -1,0 +1,1 @@
+ALTER TABLE `raw_po_lines` ADD `value_order` real;

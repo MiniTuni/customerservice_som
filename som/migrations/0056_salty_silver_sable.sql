@@ -1,0 +1,1 @@
+ALTER TABLE `email_ingested` ADD `source_url` text;

@@ -1,0 +1,1 @@
+ALTER TABLE `gift_allocation` ADD `ten_sp` text;

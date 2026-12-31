@@ -1,0 +1,35 @@
+MÁY GỬI MAIL PO — CÀI TRÊN MỘT MÁY WINDOWS MỚI
+=============================================
+
+Máy này chỉ làm một việc: hỏi web SOM "tới lượt gửi chưa?", tải file PO từ kho, nén lại rồi gửi
+bằng Outlook đang đăng nhập trên máy. Gửi gì, cho ai, lúc nào là do web quyết định (trang
+Convert & Email → tab Auto Email).
+
+CẦN CÓ TRÊN MÁY
+  1. Windows + Outlook bản CLASSIC đã đăng nhập hộp thư công ty. "New Outlook" KHÔNG gửi tự động được.
+  2. Python 3 (python.org). Khi cài nhớ tick "Add python.exe to PATH".
+  3. WORKER_TOKEN: lấy trong file .env của máy gửi mail đang chạy (thư mục auto\ trên laptop).
+
+CÀI ĐẶT (khoảng 2 phút)
+  1. Giải nén vào một thư mục thường, ví dụ Documents. Đừng để trong Program Files.
+  2. Bấm đúp "Bật - Tắt máy gửi mail.bat". Đừng chọn Run as administrator: chạy bằng quyền
+     Administrator thì Outlook không gửi được.
+     - Lần đầu: tự tạo môi trường Python (khoảng 1 phút), rồi mở Notepad với file .env.
+     - Dán token vào dòng WORKER_TOKEN=, lưu lại, rồi bấm file .bat LẦN NỮA.
+  3. Màn hình phải hiện hai dấu ✓:
+       ✓ Kết nối web + token OK
+       ✓ Outlook OK — thư sẽ gửi từ: <tên hộp thư>
+     Có dấu ✗ thì đọc dòng đó, sửa, rồi bấm lại.
+  4. Máy chạy ẨN (không có cửa sổ). Trên web, tab Auto Email sẽ thấy máy này báo đang sống.
+
+THỬ AN TOÀN
+  - Trên tab Auto Email, chọn Chế độ "THỬ — mọi thư về hộp thư của tôi". Thư sẽ không tới khách/vùng.
+  - Hai máy cùng bật vẫn an toàn: mỗi lượt gửi chỉ giao cho MỘT máy. Nhưng máy nào nhận lượt thì
+    thư đi từ Outlook của máy đó. Muốn chắc thư đi từ máy đang thử thì TẮT máy gửi mail trên laptop.
+
+TẮT / XEM LOG
+  - Tắt: bấm lại file .bat, chọn T.
+  - Log: thư mục log\may_gui_mail.log (cạnh file .bat).
+  - Để máy ngủ (Sleep) trong giờ gửi thì lượt đó sẽ không gửi được.
+
+ĐỪNG chép thư mục .venv từ máy khác sang. File .bat tự tạo lại nếu thấy .venv hỏng.

@@ -1,0 +1,1 @@
+ALTER TABLE `product_master` ADD `show_code` integer DEFAULT 0 NOT NULL;

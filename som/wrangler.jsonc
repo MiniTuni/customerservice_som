@@ -1,0 +1,77 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // 🚚 Từ 18/10/2026 chạy trên tài khoản Cloudflare CÔNG TY (csapp.abbott@fractal.vn) — xem
+  // docs/chuyen-tai-khoan-cloudflare.md. Tài khoản cá nhân cũ (1ad16ebe…) chỉ còn Worker chuyển hướng.
+  "account_id": "6c5594b3f5e648bd446b9c02b65c1b69",
+  "name": "somcs",
+  "main": "src/server/index.ts",
+  "compatibility_date": "2026-07-01",
+  "compatibility_flags": ["nodejs_compat"],
+  /**
+   * 🌐 Địa chỉ CHÍNH từ 24/10/2026: `https://csmtabvn.app` (Custom Domain, zone trên chính tài khoản công ty —
+   * Cloudflare tự tạo bản ghi DNS + chứng chỉ). Preview URL TẮT.
+   * 🔁 27/10/2026 BẬT LẠI `somcs.csapp-abbott.workers.dev` làm CỬA PHỤ song song (user: "Bật đi"): Zscaler của Abbott
+   * chặn một số thao tác trên tên miền mới `csmtabvn.app` (nghi nhóm "Newly Registered Domain"), workers.dev thì
+   * không. Cùng một Worker + một D1 — không tốn thêm; cookie theo tên miền nên mỗi cửa đăng nhập riêng.
+   * ⛔ 02/11/2026 Cloudflare TREO dịch vụ đăng ký tên miền `csmtabvn.app` ("registrar services … suspended … Terms of
+   * Service violation") — mọi đường kể cả `/api/*` trả trang báo treo. ⇒ `somcs.csapp-abbott.workers.dev` thành địa chỉ
+   * CHÍNH. Route custom domain GIỮ lại: tên miền được gỡ treo là người dùng quay về được ngay, không cần deploy.
+   * Đổi địa chỉ thì sửa ĐỦ: `PUBLIC_URL` bên dưới.
+   */
+  "routes": [{ "pattern": "csmtabvn.app", "custom_domain": true }],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    /**
+     * 🔒 MỌI request đi qua Worker trước. Hai thứ bắt buộc phải có nó:
+     *   1. Gác đăng nhập cho ẢNH bài Hướng dẫn — 66 ảnh trong `public/guide/` (đếm 23/08/2026; nguồn thật là `src/client/pages/guide/content.json`) là ảnh chụp màn hình DỮ
+     *      LIỆU THẬT (công nợ theo chuỗi, số hoá đơn, họ tên KAM/DSM). Nằm trong thư mục asset nên trước
+     *      đây Asset Worker trả thẳng cho người CHƯA đăng nhập, không middleware nào chạm tới được.
+     *   2. Header bảo mật (CSP…) phải áp cho CẢ `index.html` — mà chính file đó là asset tĩnh.
+     *
+     * 🔴 KHÔNG được khai dạng MẢNG (vd `["/guide/*"]`): dạng mảng nghĩa là "chỉ những đường này vào
+     * Worker, CÒN LẠI về Asset Worker" ⇒ `/api/*` rơi vào `not_found_handling: single-page-application`
+     * và trả về `index.html` — tức TOÀN BỘ API chết trong im lặng (client nhận HTML thay vì JSON).
+     * Đã dính đúng lỗi này khi thử bản build ngày 27/07; chỉ `true` mới đúng.
+     *
+     * Đánh đổi: mỗi asset tốn thêm một lượt gọi Worker (Worker chỉ chuyển tiếp sang `ASSETS.fetch`).
+     * Với 20 người dùng nội bộ thì không đáng kể, đổi lại header khai được ở MỘT chỗ duy nhất.
+     */
+    "run_worker_first": true
+  },
+  "observability": {
+    "enabled": true
+  },
+  // CPU tối đa cho 1 request (gói Workers Paid, mặc định 30s). Đủ cho map + xuất Excel file lớn.
+  // Gói Free bị giới hạn ~10ms → map/xuất Excel sẽ lỗi 1102 "exceeded resource limits".
+  "limits": {
+    "cpu_ms": 30000
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "somcs-db",
+      "database_id": "a5e2170f-b6c0-4898-b7a7-f7a6a77aefb1",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Cron (giờ UTC): 02:00 = 09:00 VN canh gác + nhắc · 03:00–11:00 T2–T7 = 10:00–18:00 VN xếp lượt tự tải DMS
+  // (chỉ insert 1 dòng) · MỖI PHÚT: hâm cache report (thay precompute-worker trên PC).
+  "triggers": { "crons": ["0 2 * * *", "0 3-11 * * MON-SAT", "* * * * *"] },
+  "vars": { "PUBLIC_URL": "https://somcs.csapp-abbott.workers.dev" },
+  // R2 (lưu file gốc lớn). Bucket: somcs-files.
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "somcs-files" }],
+  // Chống dò mật khẩu ở /api/auth/login (endpoint công khai) — đếm ở EDGE nên không tốn lượt ghi D1 và
+  // chặn TRƯỚC khi request kịp chạy 100.000 vòng PBKDF2. Xem `src/server/services/loginGuard.ts`.
+  // Ngưỡng theo IP phải RỘNG vì cả văn phòng đi chung một IP NAT; ngưỡng theo tên tài khoản thì chặt
+  // được (không ai đăng nhập 10 lần trong một phút). `period` chỉ nhận 10 hoặc 60.
+  "ratelimits": [
+    { "name": "LOGIN_RATE_USER", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } },
+    { "name": "LOGIN_RATE_IP", "namespace_id": "1002", "simple": { "limit": 30, "period": 60 } }
+  ],
+  "durable_objects": {
+    "bindings": []
+  }
+}

@@ -1,0 +1,16 @@
+# Sao chép thành `.dev.vars` rồi điền giá trị thật. KHÔNG commit `.dev.vars`.
+# File này chỉ dùng cho `npm run dev` (Miniflare đọc như biến môi trường của Worker).
+# Trên prod, đặt bằng: wrangler secret put <TÊN>
+
+# 🔴 File .example này NẰM TRONG GIT ⇒ mọi chuỗi viết ở đây coi như công khai. Đừng copy nguyên sang
+# prod. Sinh chuỗi riêng cho từng biến:
+#     node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+
+# Khoá ký JWT (HS256, cookie httpOnly 12h). Tối thiểu 32 ký tự.
+# Thiếu hoặc ngắn hơn 32 ⇒ app KHÔNG chạy (fail-closed, có chủ đích: trước đây nó lùi về một chuỗi cứng
+# trong repo và im lặng chạy tiếp — nghĩa là ai đọc được repo cũng tự ký được cookie phiên admin).
+JWT_SECRET=SINH-CHUOI-NGAU-NHIEN-RIENG-IT-NHAT-32-KY-TU
+
+# Bearer token cho PC convert worker (Python) gọi vào. Phải TRÙNG với WORKER_TOKEN
+# trong convert-worker/.env. Bỏ trống nếu chưa dùng trang Convert PO.
+CONVERT_WORKER_TOKEN=SINH-CHUOI-NGAU-NHIEN-RIENG-DUNG-COPY-DONG-NAY

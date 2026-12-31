@@ -1,0 +1,1 @@
+CREATE INDEX `ix_drive_filings_job_cover` ON `drive_filings` (`job_id`,`status`,`dest_path`);

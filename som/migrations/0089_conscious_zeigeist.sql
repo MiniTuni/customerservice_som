@@ -1,0 +1,1 @@
+CREATE INDEX `ix_po_raw_confirmed_po_store_batch` ON `po_raw_confirmed` (`po`,`abb_store_code`,`batch_id`);

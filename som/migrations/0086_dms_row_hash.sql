@@ -1,0 +1,1 @@
+ALTER TABLE `gift_dms` ADD `row_hash` text;

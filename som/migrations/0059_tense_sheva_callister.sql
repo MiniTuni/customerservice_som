@@ -1,0 +1,1 @@
+CREATE INDEX `idx_email_ingested_job` ON `email_ingested` (`job_id`);

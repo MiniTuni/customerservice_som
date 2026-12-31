@@ -1,0 +1,1 @@
+ALTER TABLE `store_master` ADD `po_location` text;
